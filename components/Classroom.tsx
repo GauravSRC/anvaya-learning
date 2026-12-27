@@ -3,7 +3,7 @@ import { useState } from "react";
 import { report, type Session, isFamily } from "../lib/diagnostics/engine";
 import { download } from "../lib/persistence/device";
 import { useCopy } from "./Shell";
-import { Report, nextAction, meaning, signals } from "./Report";
+import { Report, nextAction, meaning, interpretationLabel } from "./Report";
 export type Entry = {
   alias: string;
   session: Session;
@@ -83,7 +83,7 @@ export function Classroom({
                 <article className="panel stack" key={k}>
                   <div className="row between flow">
                     <h3>{alias}</h3>
-                    <span className="tag">{t(signals[r.signal])}</span>
+                    <span className={r.initial.reason === "sound" && r.signal === "supported" ? "tag" : "tag warn"}>{t(interpretationLabel(r))}</span>
                   </div>
                   <p>
                     {t(r.item.answers[r.initial.answer])} ·{" "}

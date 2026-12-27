@@ -27,6 +27,12 @@ export const signals = {
 } satisfies Record<string, Copy>;
 export const meaning = (id: Reason, sound: Copy) =>
   id === "sound" ? sound : reasons[id];
+export function interpretationLabel(r: ReturnType<typeof report>): Copy {
+  if (r.signal !== "supported") return signals[r.signal];
+  return r.initial.reason === "sound"
+    ? "Reason and prediction fit the model|तर्क और अनुमान मॉडल से मेल खाते हैं"
+    : "Prediction points to a misconception|अनुमान से गलत धारणा का संकेत मिला";
+}
 export function nextAction(r: ReturnType<typeof report>): Copy {
   if (r.signal === "mixed" || r.signal === "unsure" || r.signal === "outside")
     return "Describe what stays constant and what might still change. Compare your two statements with a teacher.|लिखें कि क्या स्थिर है और क्या बदल सकता है। दोनों कथनों पर शिक्षक से बात करें।";
@@ -115,9 +121,12 @@ export function Report({ session }: { session: Session }) {
               : "")
           }
         >
-          {t(signals[r.signal])} · {meaningOf(initial.reason)}
+          {t(interpretationLabel(r))}
+          {isFamily(initial.reason) && r.signal === "supported" && (
+            <div>{t("The prediction fits your original reason. The experiment shows a different result.|अनुमान आपके पहले तर्क से मेल खाता है। प्रयोग का परिणाम अलग है।")}</div>
+          )}
         </div>
-        <p>{t(item.rationale)}</p>
+        <p><strong>{t("Model explanation|मॉडल की व्याख्या")} · </strong>{t(item.rationale)}</p>
       </section>
       <section className="panel stack">
         <span className="micro">

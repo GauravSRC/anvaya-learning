@@ -602,7 +602,6 @@ summary {
 }
 @keyframes appear {
   from {
-    opacity: 0.3;
     transform: translateY(6px);
   }
 }

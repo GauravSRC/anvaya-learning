@@ -53,6 +53,7 @@ test("correct choice, stopped reactions, saved prediction, transfer and export",
   await p.reload();
   await finish(p, "No conversions");
   await expect(p.getByText("I think they stopped.")).toBeVisible();
+  await expect(p.getByText(/Prediction points to a misconception/)).toBeVisible();
   const file = p.waitForEvent("download");
   await p.getByText("JSON", { exact: true }).click();
   expect((await file).suggestedFilename()).toBe("anvaya-report.json");

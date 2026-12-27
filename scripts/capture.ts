@@ -27,11 +27,11 @@ async function capture(){
  await p.getByText("Try a 5-minute diagnostic").click();await p.getByLabel("Both stay steady").check();
  await p.getByLabel("Sure",{exact:true}).check();
  await type("The amounts stay steady because both reactions have stopped.");
- await p.evaluate(()=>window.scrollTo(0,140));await shot("02-answer");await wait(7);
+ await p.evaluate(()=>window.scrollTo(0,110));await shot("02-answer");await wait(7);
  await button("Continue");await p.getByLabel("Both reactions have stopped").check();await wait(10);
  await button("Continue");await p.getByLabel("No conversions").check();await top();await shot("03-predict");await wait(17);
  await button("Commit prediction");await p.getByText("Prediction recorded").waitFor();await wait(4);
- await p.evaluate(()=>window.scrollTo(0,360));
+ await p.evaluate(()=>window.scrollTo(0,318));
  await button("Extent rates");await shot("04-lab");await button("Play");await wait(9);
  await button("Concentrations");await wait(6);
  await p.getByText("Revise my explanation").scrollIntoViewIfNeeded();await wait(9);await button("Revise my explanation");
@@ -41,7 +41,7 @@ async function capture(){
  await button("See evidence report");await p.getByText("Evidence report",{exact:true}).waitFor();await top();await shot("05-report");await wait(6);
  await p.getByText("Why this question?",{exact:true}).scrollIntoViewIfNeeded();await wait(5);
  await p.getByText("Supported on this transfer task").scrollIntoViewIfNeeded();await wait(5);
- await p.goto("/instructor/demo");await p.getByText("Inspect evidence").first().waitFor();await p.evaluate(()=>window.scrollTo(0,265));await shot("06-classroom");await wait(9);
+ await p.goto("/instructor/demo");await p.getByText("Inspect evidence").first().waitFor();await wait(4);await p.evaluate(()=>window.scrollTo(0,255));await shot("06-classroom");await wait(9);
  await p.goto("/evidence");await p.getByText("First offline replay").waitFor();await wait(10);
  const recording=p.video();await ctx.close();
  if(recording){await recording.saveAs("submission/WALKTHROUGH.webm");return}
