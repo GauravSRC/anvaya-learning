@@ -137,6 +137,11 @@ export default function Learn() {
       if (!d.clarify) {
         draft({ clarify: true });
         window.scrollTo(0, 0);
+        requestAnimationFrame(() =>
+          document
+            .getElementById("stage-title")
+            ?.focus({ preventScroll: true }),
+        );
         return;
       }
       event = {
@@ -418,13 +423,16 @@ export default function Learn() {
               <>
                 <div className="note">
                   <div className="row">
-                    <CheckCircle2 size={18} />
+                    <CheckCircle2 className="verified" size={18} />
                     {t("Prediction recorded|अनुमान दर्ज हुआ")}
                   </div>
                   {t(r.probe.prompt)}
                   <br />“{t(r.probe.answers[r.choice!])}”
                 </div>
-                <Experiment preset={r.probe.preset} />
+                <Experiment
+                  preset={r.probe.preset}
+                  detector={r.probe.id === "events"}
+                />
                 <p>
                   {t("Original experiment|मूल प्रयोग")} · {t(r.probe.rationale)}
                 </p>

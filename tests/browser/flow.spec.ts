@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("provider failure keeps draft and allows the authored route", async ({
@@ -53,10 +54,38 @@ test("correct choice, stopped reactions, saved prediction, transfer and export",
   await p.reload();
   await finish(p, "No conversions");
   await expect(p.getByText("I think they stopped.")).toBeVisible();
-  await expect(p.getByText(/Prediction points to a misconception/)).toBeVisible();
+  await expect(
+    p.getByText(/Prediction points to a misconception/),
+  ).toBeVisible();
+  await expect(p.locator("#stage-title")).toBeFocused();
+  await p.reload();
+  await expect(p.getByText("I think they stopped.")).toBeVisible();
   const file = p.waitForEvent("download");
   await p.getByText("JSON", { exact: true }).click();
   expect((await file).suggestedFilename()).toBe("anvaya-report.json");
+  const path = await (await file).path();
+  const body = JSON.parse(readFileSync(path, "utf8"));
+  expect(body.session.events.map((e: { type: string }) => e.type)).toEqual([
+    "initial",
+    "prediction",
+    "observe",
+    "revision",
+    "transfer",
+  ]);
+  expect(body.session.events[1].at).toBeGreaterThan(Date.now() - 600000);
+  expect(body.session.events[1].at).toBeLessThanOrEqual(Date.now() + 1000);
+  expect(body.observed.instant).toMatchObject({
+    rf: 0.4,
+    rr: 0.4,
+    cm: 2,
+    cd: 1,
+  });
+  await p.emulateMedia({ media: "print" });
+  await expect(p.getByText("Print / PDF")).toBeHidden();
+  const pdf = await p.pdf({ format: "A4" });
+  expect(pdf.toString("ascii", 0, 5)).toBe("%PDF-");
+  expect(pdf.length).toBeGreaterThan(10000);
+  await p.emulateMedia({ media: "screen" });
   await p.goto("/privacy");
   p.once("dialog", (d) => d.accept());
   await p.getByText("Clear practice").click();
@@ -129,4 +158,86 @@ test("public pages and accessibility scan", async ({ page: p }) => {
       ).toEqual([]);
     }
   }
+});
+
+test("D11 locks the prediction across reload and distinguishes moles from molarity", async ({
+  page: p,
+  context,
+}) => {
+  await p.goto("/learn");
+  await p.getByText("Choose another question").click();
+  await p.getByLabel("Question", { exact: true }).selectOption("D11");
+  await p.getByLabel("Stays the same").check();
+  await p.getByLabel("Sure", { exact: true }).check();
+  await p.getByRole("button", { name: "Continue" }).click();
+  await expect(p.locator("#stage-title")).toBeFocused();
+  await p.getByLabel("Concentration is amount divided by volume").check();
+  await p.getByRole("button", { name: "Continue" }).click();
+  await p.getByLabel("Same amount, half the concentration").check();
+  await expect(p.getByRole("table")).toHaveCount(0);
+  await context.setOffline(true);
+  await p.getByText("Commit prediction").click();
+  await expect(p.getByText("Prediction recorded")).toBeVisible();
+  await context.setOffline(false);
+  await p.reload();
+  await expect(p.getByRole("radio")).toHaveCount(0);
+  const row = (name: string) =>
+    p
+      .getByRole("row")
+      .filter({ has: p.getByRole("rowheader", { name, exact: true }) })
+      .locator("td");
+  await expect(row("A · mol")).toHaveText(["2", "2", "2", "2.4721"]);
+  await expect(row("[A] · mol/L")).toHaveText(["2", "1", "1", "1.2361"]);
+  await expect(row("Q")).toHaveText(["4", "2", "2", "4"]);
+  await p.getByRole("slider").press("End");
+  await expect(p.getByRole("slider")).toHaveValue("10");
+  await expect(row("K")).toHaveText(["4", "4", "4", "4"]);
+});
+test("mobile menu focus, Hindi theme, synthetic filter and single-report print", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  await p.goto("/");
+  const menu = p.getByRole("button", { name: "Menu" });
+  await menu.click();
+  await expect(p.locator("nav a").first()).toBeFocused();
+  await p.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await p.locator("nav").getByText("Classroom").click();
+  await p.getByRole("button", { name: /Unresolved/ }).click();
+  await expect(p.locator("article")).toHaveCount(1);
+  await p.getByRole("button", { name: "All", exact: true }).click();
+  await p.getByText("Inspect evidence").first().click();
+  await p.emulateMedia({ media: "print" });
+  await expect(p.getByText("Sample B", { exact: true })).toBeHidden();
+  await expect(p.getByText(/Fictional example/)).toBeVisible();
+  await p.emulateMedia({ media: "screen" });
+  await p.getByLabel("Change theme").click();
+  await p.getByText("हिन्दी", { exact: true }).click();
+  await expect(p.locator("html.dark")).toHaveAttribute("lang", "hi");
+  for (const width of [360, 390, 640, 768, 1024, 1440]) {
+    await p.setViewportSize({ width, height: 850 });
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
+test("private browsing storage failures keep local answers usable", async ({
+  page: p,
+}) => {
+  await p.addInitScript(() =>
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("denied", "SecurityError");
+      },
+    }),
+  );
+  await p.goto("/learn");
+  await expect(p.getByText(/Memory only/)).toBeVisible();
+  await p.getByLabel("Both stay steady").check();
+  await p.getByLabel("Sure", { exact: true }).check();
+  await p.getByRole("button", { name: "Continue" }).click();
+  await expect(p.getByLabel("Both reactions have stopped.")).toBeVisible();
 });

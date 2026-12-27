@@ -2,7 +2,7 @@ import data from "../../evaluation/results/first.json";
 import Link from "next/link";
 export default function Evidence() {
   return (
-    <div className="page narrow stack">
+    <div lang="en" className="page narrow stack">
       <div className="micro">Evaluation · {data.engine}</div>
       <h1>What did we test?</h1>
       <p className="lead">
@@ -17,7 +17,12 @@ export default function Evidence() {
           information makes this an unequal-input comparison. The cases and
           labels are AI-authored and await human review.
         </p>
-        <div className="scroll">
+        <div
+          className="scroll"
+          tabIndex={0}
+          role="region"
+          aria-label="Replay results"
+        >
           <table>
             <thead>
               <tr>
@@ -72,26 +77,35 @@ export default function Evidence() {
               {s.split === "dev" ? "Development" : "Held out"} · {s.probes}{" "}
               probes across {s.structured.n} cases
             </summary>
-            <table>
-              <thead>
-                <tr>
-                  <th>Reference</th>
-                  <th>Choice</th>
-                  <th>Workflow</th>
-                </tr>
-              </thead>
-              <tbody>
-                {s.structured.classes.map((c, i) => (
-                  <tr key={c.id}>
-                    <th>{c.id}</th>
-                    <td>
-                      {c.n ? s.answerOnly.classes[i].matched + "/" + c.n : "—"}
-                    </td>
-                    <td>{c.n ? c.matched + "/" + c.n : "—"}</td>
+            <div
+              className="scroll"
+              tabIndex={0}
+              role="region"
+              aria-label={s.split + " reference labels"}
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Choice</th>
+                    <th>Workflow</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {s.structured.classes.map((c, i) => (
+                    <tr key={c.id}>
+                      <th>{c.id}</th>
+                      <td>
+                        {c.n
+                          ? s.answerOnly.classes[i].matched + "/" + c.n
+                          : "—"}
+                      </td>
+                      <td>{c.n ? c.matched + "/" + c.n : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </details>
         ))}
         <small>

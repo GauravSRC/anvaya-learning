@@ -12,7 +12,7 @@ export default function Privacy() {
         <h2>{t("On this device|इस डिवाइस पर")}</h2>
         <p>
           {t(
-            "Practice keeps one session and your draft in this browser. Anyone using this profile may see them. Avoid names and personal details. Reloading the site requires a connection.|अभ्यास का एक सत्र और अधूरा उत्तर इसी ब्राउज़र में रहता है। इस प्रोफ़ाइल के दूसरे लोग इसे देख सकते हैं। नाम या निजी विवरण न डालें। पृष्ठ फिर से खोलने के लिए इंटरनेट चाहिए।",
+            "Practice saves one session and your draft in this browser without encryption. Anyone using this profile may see them. Avoid names and personal details. Reloading the site requires a connection.|अभ्यास का एक सत्र और अधूरा उत्तर इसी ब्राउज़र में बिना एन्क्रिप्शन के रहता है। इस प्रोफ़ाइल के दूसरे लोग इसे देख सकते हैं। नाम या निजी विवरण न डालें। पृष्ठ फिर से खोलने के लिए इंटरनेट चाहिए।",
           )}
         </p>
         <div className="row flow">
@@ -60,7 +60,7 @@ export default function Privacy() {
         </p>
         <p>
           {t(
-            "Only opt in with permission. Interpretation sends the current explanation to Google. Speech sends a short recording to Sarvam. The app does not store audio. Provider retention policies may apply. The hosting service receives web requests.|अनुमति होने पर ही चुनें। व्याख्या के लिए तर्क Google और आवाज़ के लिए छोटी रिकॉर्डिंग Sarvam को जाती है। ऐप ऑडियो नहीं रखता। सेवा की डेटा नीति लागू हो सकती है। होस्ट को वेब अनुरोध मिलते हैं।",
+            "Only opt in with permission. Interpretation sends the current explanation to Google. The server keeps a proposal with that text until classroom submission or database cleanup. Speech sends a short recording to Sarvam. The app does not store audio. Provider retention policies may apply. The hosting service receives web requests.|अनुमति होने पर ही चुनें। सर्वर प्रस्ताव और तर्क को रिपोर्ट जमा होने या डेटा हटने तक रखता है। व्याख्या के लिए तर्क Google और आवाज़ के लिए छोटी रिकॉर्डिंग Sarvam को जाती है। ऐप ऑडियो नहीं रखता। सेवा की डेटा नीति लागू हो सकती है। होस्ट को वेब अनुरोध मिलते हैं।",
           )}
         </p>
       </section>

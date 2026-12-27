@@ -85,16 +85,23 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <Context.Provider value={lang}>
       <a className="skip" href="#main">
-        Skip to content
+        {t("Skip to content|सीधे सामग्री पर जाएँ")}
       </a>
       <header
         onKeyDown={(e) => {
-          if (e.key === "Escape") toggle(false);
+          if (e.key === "Escape" && menu) {
+            toggle(false);
+            document.getElementById("nav-toggle")?.focus();
+          }
         }}
       >
         <div className="wrap bar">
           <Brand />
-          <nav aria-label="Main" className={menu ? "open" : ""}>
+          <nav
+            id="navigation"
+            aria-label={t("Main|मुख्य")}
+            className={menu ? "open" : ""}
+          >
             {nav.map(([url, name]) => (
               <Link
                 href={url}
@@ -125,9 +132,17 @@ export function Shell({ children }: { children: ReactNode }) {
             </button>
             <button
               className="square mobile"
-              aria-label="Menu"
+              id="nav-toggle"
+              aria-controls="navigation"
+              aria-label={t("Menu|मेन्यू")}
               aria-expanded={menu}
-              onClick={() => toggle(!menu)}
+              onClick={() => {
+                toggle(!menu);
+                if (!menu)
+                  requestAnimationFrame(() =>
+                    document.querySelector<HTMLElement>("nav a")?.focus(),
+                  );
+              }}
             >
               {menu ? <X /> : <Menu />}
             </button>

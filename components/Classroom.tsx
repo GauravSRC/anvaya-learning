@@ -17,6 +17,7 @@ export function Classroom({
   rows: Entry[];
   annotate?: (id: string, note: string) => Promise<void>;
 }) {
+  const synthetic = !annotate;
   const t = useCopy(),
     [filter, set] = useState(""),
     [open, show] = useState("");
@@ -29,22 +30,28 @@ export function Classroom({
         r.signal === "supported" && isFamily(r.initial.reason)
           ? r.initial.reason
           : r.signal === "supported"
-            ? "sound" as const
-            : "unresolved" as const,
+            ? ("sound" as const)
+            : ("unresolved" as const),
     };
   });
   const groups = [...new Set(data.map((d) => d.group))];
   return (
-    <div className="stack">
+    <div className="stack class-list">
       <div className="row between flow">
         <span className="small">
           <strong className="stat">{rows.length}</strong>{" "}
-          {t("submitted reports|जमा रिपोर्ट")}
+          {t(
+            synthetic
+              ? "fictional reports|काल्पनिक रिपोर्ट"
+              : "submitted reports|जमा रिपोर्ट",
+          )}
         </span>
         <button
           disabled={!rows.length}
           className="btn secondary"
-          onClick={() => download(data, "anvaya-classroom.json")}
+          onClick={() =>
+            download({ synthetic, reports: data }, "anvaya-classroom.json")
+          }
         >
           {t("Export JSON|JSON डाउनलोड")}
         </button>
@@ -56,6 +63,7 @@ export function Classroom({
           <div className="row flow">
             <button
               className={"btn " + (!filter ? "" : "secondary")}
+              aria-pressed={!filter}
               onClick={() => set("")}
             >
               {t("All|सभी")}
@@ -64,6 +72,7 @@ export function Classroom({
               <button
                 key={g}
                 className={"btn " + (filter === g ? "" : "secondary")}
+                aria-pressed={filter === g}
                 onClick={() => set(g)}
               >
                 {g === "unresolved"
@@ -81,9 +90,17 @@ export function Classroom({
               const k = id || alias;
               return (
                 <article className="panel stack" key={k}>
-                  <div className="row between flow">
+                  <div className="row between flow identity">
                     <h3>{alias}</h3>
-                    <span className={r.initial.reason === "sound" && r.signal === "supported" ? "tag" : "tag warn"}>{t(interpretationLabel(r))}</span>
+                    <span
+                      className={
+                        r.initial.reason === "sound" && r.signal === "supported"
+                          ? "tag"
+                          : "tag warn"
+                      }
+                    >
+                      {t(interpretationLabel(r))}
+                    </span>
                   </div>
                   <p>
                     {t(r.item.answers[r.initial.answer])} ·{" "}
@@ -95,9 +112,34 @@ export function Classroom({
                     </div>
                     <b>{t(r.probe.prompt)}</b>
                   </div>
-                  <p>
-                    {t("Next lesson|अगला पाठ")} · {t(nextAction(r))}
-                  </p>
+                  <div className="grid2">
+                    <div>
+                      <div className="micro">{t("Prediction|अनुमान")}</div>
+                      {t(r.probe.answers[r.choice!])}
+                    </div>
+                    <div>
+                      <div className="micro">{t("Transfer|नया प्रश्न")}</div>
+                      {t(
+                        r.result.passed
+                          ? "Answer and reason fit|उत्तर और तर्क सही हैं"
+                          : r.result.correct
+                            ? "Revisit the reason|तर्क फिर देखें"
+                            : "Revisit the answer|उत्तर फिर देखें",
+                      )}
+                    </div>
+                  </div>
+                  <div className={"note " + (r.result.passed ? "" : "warn")}>
+                    <strong>
+                      {t(
+                        r.signal === "unsure"
+                          ? "Ask first|पहले पूछें"
+                          : r.result.passed
+                            ? "Extend|आगे बढ़ें"
+                            : "Reteach|फिर समझाएँ",
+                      )}
+                    </strong>{" "}
+                    · {t(nextAction(r))}
+                  </div>
                   <button
                     className="btn secondary self-start"
                     aria-expanded={open === k}
@@ -111,7 +153,7 @@ export function Classroom({
                   </button>
                   {open === k && (
                     <>
-                      <Report session={session} />
+                      <Report session={session} synthetic={synthetic} />
                       {id && annotate && (
                         <form
                           onSubmit={(e) => {

@@ -53,9 +53,23 @@ export default function Home() {
           </h1>
           <p className="lead">
             {t(
-              "A correct answer can hide a misconception. Test your reasoning with a prediction, a virtual experiment and a new chemistry problem.|सही उत्तर के पीछे भी गलत धारणा हो सकती है। अनुमान, आभासी प्रयोग और नए प्रश्न से अपना तर्क परखें।",
+              "Two learners give the same correct answer. Which question would you ask each one?|दो विद्यार्थी एक ही सही उत्तर देते हैं। आप दोनों से कौन से अलग सवाल पूछेंगे?",
             )}
           </p>
+          <div className="branches">
+            <div>
+              <b>A</b>
+              <span>{t("“The reactions stopped.”|“अभिक्रियाएँ रुक गईं।”")}</span>
+              <ArrowRight aria-hidden="true" />
+              <strong>{t("Count conversions|बदलाव गिनें")}</strong>
+            </div>
+            <div>
+              <b>B</b>
+              <span>{t("“Concentrations match.”|“सांद्रताएँ समान हैं।”")}</span>
+              <ArrowRight aria-hidden="true" />
+              <strong>{t("Compare meters|मीटर की तुलना करें")}</strong>
+            </div>
+          </div>
           <div className="row ctas">
             <Link className="btn" href="/learn">
               {t("Try a 5-minute diagnostic|5 मिनट की जाँच करें")} <ArrowRight />
@@ -67,7 +81,7 @@ export default function Home() {
           </div>
           <p className="small">
             {t(
-              "No sign-up needed  ·  English, हिन्दी & Hinglish|बिना खाते के अभ्यास करें  ·  English, हिन्दी और Hinglish",
+              "No login or API key  ·  English, हिन्दी & Hinglish|बिना खाते या API कुंजी के  ·  English, हिन्दी और Hinglish",
             )}
           </p>
         </div>

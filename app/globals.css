@@ -2,7 +2,7 @@
 @source "../components";
 @source "./";
 :root {
-  --bg: #f8faf8;
+  --bg: #fafaf6;
   --paper: white;
   --ink: #122e40;
   --muted: #4e6472;
@@ -184,7 +184,7 @@ main {
   grid-template-columns: 1.08fr 1fr;
   align-items: center;
   gap: 5%;
-  padding: clamp(56px, 6vw, 90px) 0;
+  padding: clamp(36px, 4vw, 64px) 0;
 }
 .micro,
 .num {
@@ -222,11 +222,83 @@ h3 {
 h4 {
   font-size: 18px;
 }
+.branches {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.branches > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 30px 1fr 20px 34%;
+  gap: 10px;
+  font-weight: 600;
+  font-size: clamp(14px, 1.08vw, 16px);
+}
+.branches b {
+  background: var(--soft);
+  color: var(--teal);
+  border-radius: 9px;
+  text-align: center;
+  line-height: 30px;
+}
+.branches > div + div b {
+  background: var(--warm);
+  color: var(--warning);
+}
+.branches svg {
+  width: 18px;
+  color: var(--muted);
+}
+.branches strong {
+  color: var(--teal);
+}
+@media (max-width: 500px) {
+  .branches {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .branches > div {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    border-left: 2px solid var(--teal);
+    padding-left: 10px;
+  }
+  .branches > div + div {
+    border-color: var(--accent);
+  }
+  .branches svg,
+  .branches b {
+    display: none;
+  }
+  .branches strong {
+    margin-top: auto;
+  }
+}
+html {
+  scroll-padding-top: 78px;
+}
+.verified path {
+  stroke-dasharray: 40;
+  animation: tick 0.4s ease-out;
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 40;
+  }
+}
+@media (forced-colors: active) {
+  .choice:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}
 .hero h1 {
   font-size: clamp(52px, 5.4vw, 77px);
   letter-spacing: -0.065em;
   line-height: 1.035;
-  margin: 26px 0 32px;
+  margin: 18px 0 26px;
 }
 h1 span {
   color: var(--teal);
@@ -286,7 +358,7 @@ p {
   border-color: var(--rule);
 }
 .ctas {
-  margin: 30px 0 18px;
+  margin: 24px 0 14px;
   flex-wrap: wrap;
 }
 .ctas .btn {
@@ -730,7 +802,7 @@ summary {
     min-height: 40px;
   }
   .hero {
-    padding-top: 40px;
+    padding-top: 28px;
   }
   .hero h1 {
     font-size: clamp(39px, 11.6vw, 58px);
@@ -834,6 +906,9 @@ summary {
   }
 }
 @media print {
+  .page:has(.class-list .report) > :not(.class-list),
+  .class-list:has(.report) > :not(article:has(.report)),
+  .class-list article:has(.report) > :not(.report, .identity),
   header,
   footer,
   .noprint,
@@ -845,6 +920,9 @@ summary {
   }
   body,
   html.dark {
+    --warm: #fff;
+    --soft: #fff;
+    --warning: #543000;
     --paper: white;
     --bg: white;
     --ink: black;

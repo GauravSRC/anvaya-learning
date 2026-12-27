@@ -67,7 +67,9 @@ export function Table({
           <tr>
             <th>{t("Reading|माप")}</th>
             {data.map((x) => (
-              <th key={x.label}>{x.label}</th>
+              <th scope="col" key={x.label}>
+                {x.label}
+              </th>
             ))}
           </tr>
         </thead>
@@ -85,17 +87,25 @@ export function Table({
     </div>
   );
 }
-export function Experiment({ preset }: { preset: Preset }) {
+export function Experiment({
+  preset,
+  detector,
+}: {
+  preset: Preset;
+  detector: boolean;
+}) {
   const t = useCopy(),
     [seg, set] = useState(presets[preset]),
     [time, seek] = useState(0),
     [playing, play] = useState(false),
     [mode, choose] = useState(
-      preset === "expand" || preset === "compress" || preset === "steady"
-        ? 2
-        : preset === "speed"
-          ? 1
-          : 0,
+      detector
+        ? 0
+        : preset === "expand" || preset === "compress" || preset === "steady"
+          ? 2
+          : preset === "speed"
+            ? 1
+            : 0,
     );
   const { before, after } = seg,
     metric = metrics[mode];
@@ -178,7 +188,7 @@ export function Experiment({ preset }: { preset: Preset }) {
           viewBox="0 0 500 235"
           role="img"
           aria-label={t(metric.name) + " · " + metric.unit + " · 0–10 s"}
-          style={{ width: "100%", fontSize: 13 }}
+          style={{ width: "100%", fontSize: 15 }}
           fill="currentColor"
         >
           {[0, 0.25, 0.5, 0.75, 1].map((f) => (
@@ -224,7 +234,7 @@ export function Experiment({ preset }: { preset: Preset }) {
         <div className="row">
           <button
             type="button"
-            aria-label={playing ? "Pause" : "Play"}
+            aria-label={t(playing ? "Pause|रोकें" : "Play|चलाएँ")}
             className="square shrink-0"
             onClick={() => {
               if (time === 10) seek(0);
@@ -263,7 +273,7 @@ export function Experiment({ preset }: { preset: Preset }) {
       </div>
       <p className="small">
         {t(
-          "The short line left of 0 shows the state before the change. Overlapping lines mean equal readings.|0 से बाईं छोटी रेखा बदलाव से पहले की स्थिति है। एक-दूसरे पर दिखती रेखाएँ समान मान बताती हैं।",
+          "Illustrative model. The short line left of 0 shows the state before the change. Overlapping lines mean equal readings.|उदाहरण मॉडल। 0 से बाईं छोटी रेखा बदलाव से पहले की स्थिति है। एक-दूसरे पर दिखती रेखाएँ समान मान बताती हैं।",
         )}
       </p>
       <Table
