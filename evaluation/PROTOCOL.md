@@ -1,0 +1,7 @@
+# Frozen v1 protocol
+
+AI-authored, pending human review. No participant data. Each D ID groups all its paraphrases and translations. Odd questions are development (24), even questions held out (36). Concepts necessarily overlap. The declarations in cases.ts and paired IDs are frozen before execution. Reference labels describe the joint explanation and prediction evidence. Mixed rows include disagreements that are invisible to a single-pass classifier.
+
+Answer only records correctness and abstains on interpretation. Offline replay uses a separately authored structured reason and only the selected probe response. This is a consistency check with answer leakage through authored choices. It cannot estimate language understanding. The live comparison uses one independent Gemini request for explanation alone and one for interpretation followed by one authored prediction, alternating order. Same taxonomy, text and prompt. Unknown or ambiguous cases may abstain. No golden annotations, structured reason or response map enter either model request. No retries. Compare only complete pairs. Preserve errors separately. Quota stops the batch. Default 12 pairs × 2 calls, plus one separate setup call.
+
+Count exact reference matches per class, abstention on uncertain references, predictions of a specific misconception against a different reference, correct-option wrong-reason matches, specific-label coverage, invalid provider responses, probes and elapsed time. No held-out tuning. Keep the first output, date and identify retests separately.
