@@ -192,7 +192,7 @@ export function interpret(s: Session) {
     (source &&
       source.suggestion !== "unsure" &&
       source.suggestion !== selected);
-  const signal = conflict
+  const signal: "mixed"|"slip"|"outside"|"possible"|"unsure"|"supported" = conflict
     ? "mixed"
     : selected === "outside" || selected === "slip" || selected === "unsure"
       ? selected
