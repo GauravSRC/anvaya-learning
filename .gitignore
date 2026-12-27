@@ -13,3 +13,4 @@ supabase/.branches/
 *.log
 next-env.d.ts
 .DS_Store
+submission/WALKTHROUGH.webm
