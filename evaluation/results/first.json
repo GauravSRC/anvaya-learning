@@ -1,0 +1,830 @@
+{
+  "hash": "de815735e8a5deadc8dff7112a03d7ffb2ba874de5c58964c942e59e371ebc76",
+  "engine": "pairs-1.0",
+  "when": "2026-12-27T17:55:03.690Z",
+  "durationMs": 127.3801999999996,
+  "requests": 0,
+  "live": "not run",
+  "splits": [
+    {
+      "split": "dev",
+      "answerOnly": {
+        "n": 24,
+        "exact": 3,
+        "coverage": 0,
+        "falseSpecific": 0,
+        "abstained": 8,
+        "ambiguous": 8,
+        "detected": 0,
+        "hidden": 5,
+        "classes": [
+          {
+            "id": "EQ_STATIC",
+            "n": 3,
+            "matched": 0
+          },
+          {
+            "id": "EQ_EQUAL_CONCENTRATIONS",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "EQ_K_CHANGES_WITH_AMOUNT",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "EQ_CATALYST_SHIFTS",
+            "n": 1,
+            "matched": 0
+          },
+          {
+            "id": "EQ_Q_DIRECTION",
+            "n": 1,
+            "matched": 0
+          },
+          {
+            "id": "EQ_AMOUNT_CONCENTRATION",
+            "n": 1,
+            "matched": 0
+          },
+          {
+            "id": "sound",
+            "n": 6,
+            "matched": 0
+          },
+          {
+            "id": "unsure",
+            "n": 3,
+            "matched": 3
+          },
+          {
+            "id": "mixed",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "slip",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "outside",
+            "n": 1,
+            "matched": 0
+          }
+        ]
+      },
+      "structured": {
+        "n": 24,
+        "exact": 24,
+        "coverage": 16,
+        "falseSpecific": 0,
+        "abstained": 8,
+        "ambiguous": 8,
+        "detected": 5,
+        "hidden": 5,
+        "classes": [
+          {
+            "id": "EQ_STATIC",
+            "n": 3,
+            "matched": 3
+          },
+          {
+            "id": "EQ_EQUAL_CONCENTRATIONS",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "EQ_K_CHANGES_WITH_AMOUNT",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "EQ_CATALYST_SHIFTS",
+            "n": 1,
+            "matched": 1
+          },
+          {
+            "id": "EQ_Q_DIRECTION",
+            "n": 1,
+            "matched": 1
+          },
+          {
+            "id": "EQ_AMOUNT_CONCENTRATION",
+            "n": 1,
+            "matched": 1
+          },
+          {
+            "id": "sound",
+            "n": 6,
+            "matched": 6
+          },
+          {
+            "id": "unsure",
+            "n": 3,
+            "matched": 3
+          },
+          {
+            "id": "mixed",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "slip",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "outside",
+            "n": 1,
+            "matched": 1
+          }
+        ]
+      },
+      "probes": 24,
+      "correct": 17
+    },
+    {
+      "split": "held",
+      "answerOnly": {
+        "n": 36,
+        "exact": 4,
+        "coverage": 0,
+        "falseSpecific": 0,
+        "abstained": 13,
+        "ambiguous": 13,
+        "detected": 0,
+        "hidden": 5,
+        "classes": [
+          {
+            "id": "EQ_STATIC",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "EQ_EQUAL_CONCENTRATIONS",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "EQ_K_CHANGES_WITH_AMOUNT",
+            "n": 4,
+            "matched": 0
+          },
+          {
+            "id": "EQ_CATALYST_SHIFTS",
+            "n": 3,
+            "matched": 0
+          },
+          {
+            "id": "EQ_Q_DIRECTION",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "EQ_AMOUNT_CONCENTRATION",
+            "n": 4,
+            "matched": 0
+          },
+          {
+            "id": "sound",
+            "n": 6,
+            "matched": 0
+          },
+          {
+            "id": "unsure",
+            "n": 4,
+            "matched": 4
+          },
+          {
+            "id": "mixed",
+            "n": 5,
+            "matched": 0
+          },
+          {
+            "id": "slip",
+            "n": 2,
+            "matched": 0
+          },
+          {
+            "id": "outside",
+            "n": 2,
+            "matched": 0
+          }
+        ]
+      },
+      "structured": {
+        "n": 36,
+        "exact": 36,
+        "coverage": 23,
+        "falseSpecific": 0,
+        "abstained": 13,
+        "ambiguous": 13,
+        "detected": 5,
+        "hidden": 5,
+        "classes": [
+          {
+            "id": "EQ_STATIC",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "EQ_EQUAL_CONCENTRATIONS",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "EQ_K_CHANGES_WITH_AMOUNT",
+            "n": 4,
+            "matched": 4
+          },
+          {
+            "id": "EQ_CATALYST_SHIFTS",
+            "n": 3,
+            "matched": 3
+          },
+          {
+            "id": "EQ_Q_DIRECTION",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "EQ_AMOUNT_CONCENTRATION",
+            "n": 4,
+            "matched": 4
+          },
+          {
+            "id": "sound",
+            "n": 6,
+            "matched": 6
+          },
+          {
+            "id": "unsure",
+            "n": 4,
+            "matched": 4
+          },
+          {
+            "id": "mixed",
+            "n": 5,
+            "matched": 5
+          },
+          {
+            "id": "slip",
+            "n": 2,
+            "matched": 2
+          },
+          {
+            "id": "outside",
+            "n": 2,
+            "matched": 2
+          }
+        ]
+      },
+      "probes": 36,
+      "correct": 23
+    }
+  ],
+  "rows": [
+    {
+      "id": "D01-1",
+      "split": "dev",
+      "correct": true,
+      "gold": "EQ_STATIC",
+      "probe": "events",
+      "choice": 0,
+      "label": "EQ_STATIC"
+    },
+    {
+      "id": "D01-2",
+      "split": "dev",
+      "correct": true,
+      "gold": "EQ_EQUAL_CONCENTRATIONS",
+      "probe": "meters",
+      "choice": 1,
+      "label": "EQ_EQUAL_CONCENTRATIONS"
+    },
+    {
+      "id": "D01-3",
+      "split": "dev",
+      "correct": true,
+      "gold": "sound",
+      "probe": "events",
+      "choice": 1,
+      "label": "sound"
+    },
+    {
+      "id": "D01-4",
+      "split": "dev",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "events",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D03-1",
+      "split": "dev",
+      "correct": false,
+      "gold": "EQ_EQUAL_CONCENTRATIONS",
+      "probe": "meters",
+      "choice": 1,
+      "label": "EQ_EQUAL_CONCENTRATIONS"
+    },
+    {
+      "id": "D03-2",
+      "split": "dev",
+      "correct": true,
+      "gold": "EQ_STATIC",
+      "probe": "events",
+      "choice": 0,
+      "label": "EQ_STATIC"
+    },
+    {
+      "id": "D03-3",
+      "split": "dev",
+      "correct": true,
+      "gold": "sound",
+      "probe": "meters",
+      "choice": 0,
+      "label": "sound"
+    },
+    {
+      "id": "D03-4",
+      "split": "dev",
+      "correct": true,
+      "gold": "outside",
+      "probe": "meters",
+      "choice": 3,
+      "label": "outside"
+    },
+    {
+      "id": "D05-1",
+      "split": "dev",
+      "correct": false,
+      "gold": "EQ_K_CHANGES_WITH_AMOUNT",
+      "probe": "feed",
+      "choice": 1,
+      "label": "EQ_K_CHANGES_WITH_AMOUNT"
+    },
+    {
+      "id": "D05-2",
+      "split": "dev",
+      "correct": true,
+      "gold": "sound",
+      "probe": "target",
+      "choice": 2,
+      "label": "sound"
+    },
+    {
+      "id": "D05-3",
+      "split": "dev",
+      "correct": true,
+      "gold": "slip",
+      "probe": "target",
+      "choice": 2,
+      "label": "slip"
+    },
+    {
+      "id": "D05-4",
+      "split": "dev",
+      "correct": false,
+      "gold": "mixed",
+      "probe": "target",
+      "choice": 2,
+      "label": "mixed"
+    },
+    {
+      "id": "D07-1",
+      "split": "dev",
+      "correct": false,
+      "gold": "EQ_CATALYST_SHIFTS",
+      "probe": "race",
+      "choice": 0,
+      "label": "EQ_CATALYST_SHIFTS"
+    },
+    {
+      "id": "D07-2",
+      "split": "dev",
+      "correct": true,
+      "gold": "sound",
+      "probe": "race",
+      "choice": 1,
+      "label": "sound"
+    },
+    {
+      "id": "D07-3",
+      "split": "dev",
+      "correct": true,
+      "gold": "EQ_STATIC",
+      "probe": "events",
+      "choice": 0,
+      "label": "EQ_STATIC"
+    },
+    {
+      "id": "D07-4",
+      "split": "dev",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "race",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D09-1",
+      "split": "dev",
+      "correct": false,
+      "gold": "EQ_Q_DIRECTION",
+      "probe": "arrows",
+      "choice": 1,
+      "label": "EQ_Q_DIRECTION"
+    },
+    {
+      "id": "D09-2",
+      "split": "dev",
+      "correct": true,
+      "gold": "sound",
+      "probe": "target",
+      "choice": 2,
+      "label": "sound"
+    },
+    {
+      "id": "D09-3",
+      "split": "dev",
+      "correct": true,
+      "gold": "EQ_K_CHANGES_WITH_AMOUNT",
+      "probe": "feed",
+      "choice": 1,
+      "label": "EQ_K_CHANGES_WITH_AMOUNT"
+    },
+    {
+      "id": "D09-4",
+      "split": "dev",
+      "correct": true,
+      "gold": "mixed",
+      "probe": "target",
+      "choice": 2,
+      "label": "mixed"
+    },
+    {
+      "id": "D11-1",
+      "split": "dev",
+      "correct": false,
+      "gold": "EQ_AMOUNT_CONCENTRATION",
+      "probe": "piston",
+      "choice": 0,
+      "label": "EQ_AMOUNT_CONCENTRATION"
+    },
+    {
+      "id": "D11-2",
+      "split": "dev",
+      "correct": true,
+      "gold": "sound",
+      "probe": "piston",
+      "choice": 2,
+      "label": "sound"
+    },
+    {
+      "id": "D11-3",
+      "split": "dev",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "piston",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D11-4",
+      "split": "dev",
+      "correct": false,
+      "gold": "slip",
+      "probe": "piston",
+      "choice": 3,
+      "label": "slip"
+    },
+    {
+      "id": "D02-1",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_STATIC",
+      "probe": "counters",
+      "choice": 0,
+      "label": "EQ_STATIC"
+    },
+    {
+      "id": "D02-2",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_STATIC",
+      "probe": "counters",
+      "choice": 0,
+      "label": "EQ_STATIC"
+    },
+    {
+      "id": "D02-3",
+      "split": "held",
+      "correct": true,
+      "gold": "sound",
+      "probe": "counters",
+      "choice": 1,
+      "label": "sound"
+    },
+    {
+      "id": "D02-4",
+      "split": "held",
+      "correct": true,
+      "gold": "mixed",
+      "probe": "counters",
+      "choice": 0,
+      "label": "mixed"
+    },
+    {
+      "id": "D02-5",
+      "split": "held",
+      "correct": true,
+      "gold": "EQ_CATALYST_SHIFTS",
+      "probe": "counters",
+      "choice": 2,
+      "label": "EQ_CATALYST_SHIFTS"
+    },
+    {
+      "id": "D02-6",
+      "split": "held",
+      "correct": true,
+      "gold": "mixed",
+      "probe": "counters",
+      "choice": 1,
+      "label": "mixed"
+    },
+    {
+      "id": "D04-1",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_EQUAL_CONCENTRATIONS",
+      "probe": "meters",
+      "choice": 1,
+      "label": "EQ_EQUAL_CONCENTRATIONS"
+    },
+    {
+      "id": "D04-2",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_EQUAL_CONCENTRATIONS",
+      "probe": "meters",
+      "choice": 1,
+      "label": "EQ_EQUAL_CONCENTRATIONS"
+    },
+    {
+      "id": "D04-3",
+      "split": "held",
+      "correct": true,
+      "gold": "sound",
+      "probe": "meters",
+      "choice": 0,
+      "label": "sound"
+    },
+    {
+      "id": "D04-4",
+      "split": "held",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "meters",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D04-5",
+      "split": "held",
+      "correct": true,
+      "gold": "outside",
+      "probe": "meters",
+      "choice": 3,
+      "label": "outside"
+    },
+    {
+      "id": "D04-6",
+      "split": "held",
+      "correct": true,
+      "gold": "mixed",
+      "probe": "meters",
+      "choice": 0,
+      "label": "mixed"
+    },
+    {
+      "id": "D06-1",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_K_CHANGES_WITH_AMOUNT",
+      "probe": "feed",
+      "choice": 1,
+      "label": "EQ_K_CHANGES_WITH_AMOUNT"
+    },
+    {
+      "id": "D06-2",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_K_CHANGES_WITH_AMOUNT",
+      "probe": "feed",
+      "choice": 1,
+      "label": "EQ_K_CHANGES_WITH_AMOUNT"
+    },
+    {
+      "id": "D06-3",
+      "split": "held",
+      "correct": true,
+      "gold": "sound",
+      "probe": "feed",
+      "choice": 2,
+      "label": "sound"
+    },
+    {
+      "id": "D06-4",
+      "split": "held",
+      "correct": true,
+      "gold": "EQ_AMOUNT_CONCENTRATION",
+      "probe": "piston",
+      "choice": 0,
+      "label": "EQ_AMOUNT_CONCENTRATION"
+    },
+    {
+      "id": "D06-5",
+      "split": "held",
+      "correct": true,
+      "gold": "slip",
+      "probe": "feed",
+      "choice": 2,
+      "label": "slip"
+    },
+    {
+      "id": "D06-6",
+      "split": "held",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "feed",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D08-1",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_CATALYST_SHIFTS",
+      "probe": "race",
+      "choice": 0,
+      "label": "EQ_CATALYST_SHIFTS"
+    },
+    {
+      "id": "D08-2",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_CATALYST_SHIFTS",
+      "probe": "race",
+      "choice": 0,
+      "label": "EQ_CATALYST_SHIFTS"
+    },
+    {
+      "id": "D08-3",
+      "split": "held",
+      "correct": true,
+      "gold": "sound",
+      "probe": "race",
+      "choice": 1,
+      "label": "sound"
+    },
+    {
+      "id": "D08-4",
+      "split": "held",
+      "correct": true,
+      "gold": "EQ_K_CHANGES_WITH_AMOUNT",
+      "probe": "feed",
+      "choice": 1,
+      "label": "EQ_K_CHANGES_WITH_AMOUNT"
+    },
+    {
+      "id": "D08-5",
+      "split": "held",
+      "correct": false,
+      "gold": "mixed",
+      "probe": "race",
+      "choice": 0,
+      "label": "mixed"
+    },
+    {
+      "id": "D08-6",
+      "split": "held",
+      "correct": true,
+      "gold": "outside",
+      "probe": "race",
+      "choice": 3,
+      "label": "outside"
+    },
+    {
+      "id": "D10-1",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_Q_DIRECTION",
+      "probe": "squeeze",
+      "choice": 1,
+      "label": "EQ_Q_DIRECTION"
+    },
+    {
+      "id": "D10-2",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_Q_DIRECTION",
+      "probe": "squeeze",
+      "choice": 1,
+      "label": "EQ_Q_DIRECTION"
+    },
+    {
+      "id": "D10-3",
+      "split": "held",
+      "correct": true,
+      "gold": "sound",
+      "probe": "squeeze",
+      "choice": 0,
+      "label": "sound"
+    },
+    {
+      "id": "D10-4",
+      "split": "held",
+      "correct": true,
+      "gold": "slip",
+      "probe": "squeeze",
+      "choice": 3,
+      "label": "slip"
+    },
+    {
+      "id": "D10-5",
+      "split": "held",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "squeeze",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D10-6",
+      "split": "held",
+      "correct": true,
+      "gold": "EQ_AMOUNT_CONCENTRATION",
+      "probe": "squeeze",
+      "choice": 2,
+      "label": "EQ_AMOUNT_CONCENTRATION"
+    },
+    {
+      "id": "D12-1",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_AMOUNT_CONCENTRATION",
+      "probe": "piston",
+      "choice": 0,
+      "label": "EQ_AMOUNT_CONCENTRATION"
+    },
+    {
+      "id": "D12-2",
+      "split": "held",
+      "correct": false,
+      "gold": "EQ_AMOUNT_CONCENTRATION",
+      "probe": "piston",
+      "choice": 0,
+      "label": "EQ_AMOUNT_CONCENTRATION"
+    },
+    {
+      "id": "D12-3",
+      "split": "held",
+      "correct": true,
+      "gold": "sound",
+      "probe": "piston",
+      "choice": 2,
+      "label": "sound"
+    },
+    {
+      "id": "D12-4",
+      "split": "held",
+      "correct": true,
+      "gold": "unsure",
+      "probe": "piston",
+      "choice": 3,
+      "label": "unsure"
+    },
+    {
+      "id": "D12-5",
+      "split": "held",
+      "correct": true,
+      "gold": "EQ_K_CHANGES_WITH_AMOUNT",
+      "probe": "feed",
+      "choice": 1,
+      "label": "EQ_K_CHANGES_WITH_AMOUNT"
+    },
+    {
+      "id": "D12-6",
+      "split": "held",
+      "correct": true,
+      "gold": "mixed",
+      "probe": "piston",
+      "choice": 2,
+      "label": "mixed"
+    }
+  ]
+}
