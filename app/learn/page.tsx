@@ -68,9 +68,13 @@ export default function Learn() {
         const found = device.load();
         setWork(found ?? fresh());
         if (found) statusTo("saved");
-      } catch {
+      } catch (error) {
         setWork(fresh());
-        statusTo("invalid");
+        statusTo(
+          error instanceof DOMException && error.name === "SecurityError"
+            ? "memory"
+            : "invalid",
+        );
       }
     });
   }, []);
@@ -86,8 +90,17 @@ export default function Learn() {
   }
   if (!w)
     return (
-      <div role="status" className="page">
+      <div role="status" className="page narrow stack min-h-screen">
         {t("Opening your lab…|प्रयोगशाला खुल रही है…")}
+        <div className="panel stack" aria-hidden="true">
+          {[70, 100, 100, 100].map((width, i) => (
+            <div
+              key={i}
+              className="rounded-xl bg-[var(--soft)] h-12"
+              style={{ width: width + "%" }}
+            />
+          ))}
+        </div>
       </div>
     );
   const { session: s, draft: d } = w,

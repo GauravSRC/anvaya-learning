@@ -235,7 +235,8 @@ test("private browsing storage failures keep local answers usable", async ({
     }),
   );
   await p.goto("/learn");
-  await expect(p.getByText(/Memory only/)).toBeVisible();
+  await expect(p.getByText(/Storage unavailable · Memory only/)).toBeVisible();
+  await expect(p.getByText(/Existing data could not be read/)).toHaveCount(0);
   await p.getByLabel("Both stay steady").check();
   await p.getByLabel("Sure", { exact: true }).check();
   await p.getByRole("button", { name: "Continue" }).click();
