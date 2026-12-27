@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { items } from "../content/equilibrium/items";
 import type { Session } from "../lib/diagnostics/engine";
@@ -22,6 +23,7 @@ type Room = {
   }[];
 };
 export default function Connected({ enabled }: { enabled: boolean }) {
+  const router = useRouter();
   const t = useCopy(),
     [rooms, set] = useState<Room[]>(),
     [code, enter] = useState(""),
@@ -100,7 +102,7 @@ export default function Connected({ enabled }: { enabled: boolean }) {
                       online: r.id,
                       joined: true,
                     });
-                    location.assign("/learn");
+                    router.push("/learn");
                   });
                 }}
               >

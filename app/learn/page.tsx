@@ -130,9 +130,9 @@ export default function Learn() {
     "Try a new problem|नया प्रश्न हल करें",
     "See evidence report|प्रमाण रिपोर्ट देखें",
   ] as const;
-  function submit() {
+  function submit(timestamp: number) {
     if (!w) return;
-    const at = Math.max(Date.now(), s.events.at(-1)?.at ?? 0),
+    const at = Math.max(timestamp, s.events.at(-1)?.at ?? 0),
       text = d.text ?? "";
     let event: Input;
     if (phase === 0) {
@@ -251,7 +251,7 @@ export default function Learn() {
           className="stack"
           onSubmit={(e) => {
             e.preventDefault();
-            submit();
+            submit(Date.now());
           }}
         >
           <section
