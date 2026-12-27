@@ -19,10 +19,21 @@ export function Voice({
   async function record() {
     set("waiting");
     let stream: MediaStream | undefined, ctx: AudioContext | undefined;
+    let cancelled = false;
+    stop.current = () => {
+      cancelled = true;
+      stream?.getTracks().forEach((tr) => tr.stop());
+      void ctx?.close();
+    };
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (cancelled) {
+        stream.getTracks().forEach((tr) => tr.stop());
+        return;
+      }
       ctx = new AudioContext({ sampleRate: 16000 });
       await ctx.resume();
+      if (cancelled) return;
       if (ctx.sampleRate !== 16000) throw Error();
       const samples = new Float32Array(320000),
         node = ctx.createScriptProcessor(2048, 1, 1),
@@ -63,6 +74,8 @@ export function Voice({
       node.connect(ctx.destination);
       set("recording");
     } catch {
+      if (cancelled) return;
+      stop.current = null;
       stream?.getTracks().forEach((tr) => tr.stop());
       void ctx?.close();
       set("failed");

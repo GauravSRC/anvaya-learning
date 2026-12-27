@@ -33,7 +33,6 @@ export default function Learn() {
       "new",
     );
   const [confirm, ask] = useState(false);
-  const [submitted, markSubmitted] = useState(false);
   const [caps, enable] = useState({ ai: false, speech: false }),
     [busy, wait] = useState(false),
     [message, say] = useState("");
@@ -101,7 +100,6 @@ export default function Learn() {
   const reset = (id = "D01") => {
     update(fresh(id), true);
     say("");
-    markSubmitted(false);
     ask(false);
     window.scrollTo(0, 0);
   };
@@ -226,28 +224,32 @@ export default function Learn() {
       )}
       {w.joined && (
         <p className="small">
-          {t(
-            "Classroom · Report stays here until you submit it.|कक्षा · जमा करने तक रिपोर्ट यहीं रहेगी।",
-          )}
+          {w.submitted
+            ? t("Submitted to instructor|शिक्षक को जमा किया गया")
+            : t(
+                "Classroom · Report stays here until you submit it.|कक्षा · जमा करने तक रिपोर्ट यहीं रहेगी।",
+              )}
         </p>
       )}
-      {phase === 5 && w.online && w.joined && !submitted && (
+      {phase === 5 && w.online && w.joined && !w.submitted && (
         <button
           disabled={busy}
           className="btn"
           onClick={() =>
             connect(async () => {
               await online.submit(w.online!, s);
-                markSubmitted(true);
-              say(t("Submitted to instructor|शिक्षक को जमा किया गया"));
+              update({ ...w, submitted: true });
             })
           }
         >
-          {t("Submit final report to instructor|अंतिम रिपोर्ट शिक्षक को भेजें")}
+          {busy
+            ? t("Submitting…|जमा हो रहा है…")
+            : t("Submit final report to instructor|अंतिम रिपोर्ट शिक्षक को भेजें")}
         </button>
       )}
       {phase < 5 ? (
-        <form inert={busy}
+        <form
+          inert={busy}
           className="stack"
           onSubmit={(e) => {
             e.preventDefault();
@@ -480,7 +482,7 @@ export default function Learn() {
       ) : (
         <Report session={s} />
       )}
-      <div className="noprint">
+      <div className="noprint" inert={busy}>
         {phase === 0 && !w.joined && !d.clarify && (
           <details>
             <summary>{t("Choose another question|दूसरा प्रश्न चुनें")}</summary>
@@ -504,7 +506,11 @@ export default function Learn() {
           </details>
         )}
         {!confirm ? (
-          <button disabled={busy} className="plain small" onClick={() => ask(true)}>
+          <button
+            disabled={busy}
+            className="plain small"
+            onClick={() => ask(true)}
+          >
             <RotateCcw />
             {t("Start over|फिर से शुरू करें")}
           </button>

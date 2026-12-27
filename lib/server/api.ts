@@ -1,4 +1,5 @@
 import "server-only";
+import { isDeepStrictEqual } from "node:util";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { getItem } from "../../content/equilibrium/items";
@@ -129,15 +130,14 @@ export async function handle(
       if (!data) throw new Failure(op === "reserve" ? "limit" : "denied");
       return data;
     }
-    async function owned(attempt: string) {
+    async function owned(attempt: string, allowFinal = false) {
       const { data } = await db
         .from("attempts")
-        .select("id,item,proposal")
+        .select("id,item,proposal,final")
         .eq("id", attempt)
         .eq("learner", user!.id)
-        .is("submitted", null)
         .maybeSingle();
-      if (!data) throw new Failure("denied");
+      if (!data || (!allowFinal && data.final)) throw new Failure("denied");
       return data;
     }
     if (route === "transcribe") {
@@ -174,22 +174,37 @@ export async function handle(
       throw new Failure("denied");
     if (cmd.op === "submit") {
       if (!caps.classroom) throw new Failure("denied");
-      const a = await owned(cmd.id),
+      const a = await owned(cmd.id, true),
         first = cmd.session.events[0];
-      if (first?.type === "initial" && first.proposal) {
-        if (!a.proposal || first.text !== a.proposal.text)
-          throw new Failure("denied");
-        first.proposal = a.proposal.proposal;
-      }
       const result = report(cmd.session);
-      return reply(
-        await write("submit", cmd.id, {
-          session: result.session,
-          signal: result.signal,
-          correct: result.correct,
-          passed: result.result.passed,
-        }),
-      );
+      function receipt(final: { session: unknown } | null) {
+        if (!isDeepStrictEqual(final?.session, result.session))
+          throw new Failure("denied");
+        return reply({ ok: true });
+      }
+      if (a.final) return receipt(a.final);
+      if (first?.type === "initial" && first.proposal) {
+        if (
+          first.text !== a.proposal?.text ||
+          !isDeepStrictEqual(first.proposal, a.proposal.proposal)
+        )
+          throw new Failure("denied");
+      }
+      try {
+        return reply(
+          await write("submit", cmd.id, {
+            session: result.session,
+            signal: result.signal,
+            correct: result.correct,
+            passed: result.result.passed,
+          }),
+        );
+      } catch (error) {
+        if (!(error instanceof Failure) || error.message !== "denied")
+          throw error;
+        // A concurrent identical submit may have acquired the row lock first.
+        return receipt((await owned(cmd.id, true)).final);
+      }
     }
     if (cmd.op === "list") {
       if (user.is_anonymous || !user.email_confirmed_at)
@@ -208,13 +223,15 @@ export async function handle(
     const error = e instanceof Failure ? e.message : "input";
     return reply(
       { error },
-      error === "limit" || error === "quota"
-        ? 429
-        : error === "denied"
-          ? 403
-          : error === "input"
-            ? 400
-            : 503,
+      error === "size"
+        ? 413
+        : error === "limit" || error === "quota"
+          ? 429
+          : error === "denied"
+            ? 403
+            : error === "input"
+              ? 400
+              : 503,
     );
   }
 }

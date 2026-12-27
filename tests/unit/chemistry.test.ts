@@ -51,6 +51,11 @@ it("uses physical time and scales both extent rates", () => {
   expect(b.cm).toBeCloseTo(1.1223014816, 9);
   expect(b.cd).toBeCloseTo(0.4388492592, 9);
   expect(b.cm).toBeCloseTo(read(advance(before, 3)).cm, 11);
+  expect(equilibrium(after).m).toBeCloseTo(equilibrium(before).m, 11);
+  expect(read(presets.rich.after)).toMatchObject({
+    Q: 49,
+    direction: "reverse",
+  });
   for (const s of [base, presets.turnover.after]) {
     const e = read(s);
     expect(e.rf).toBeCloseTo(0.4 * s.alpha);

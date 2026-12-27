@@ -10,7 +10,7 @@ import {
   type Session,
 } from "../diagnostics/engine";
 import { reasonIds } from "../../content/equilibrium/map";
-import {getItem} from "../../content/equilibrium/items";
+import { getItem } from "../../content/equilibrium/items";
 const draft = z.strictObject({
   proposal: claimSchema.optional(),
   answer: z.number().int().min(0).max(8).optional(),
@@ -27,6 +27,7 @@ const schema = z.strictObject({
   draft,
   online: z.string().uuid().optional(),
   joined: z.boolean().optional(),
+  submitted: z.boolean().optional(),
 });
 export type Work = z.infer<typeof schema>;
 export interface Repository<T> {
@@ -45,12 +46,21 @@ export function decode(raw: string) {
   const d = schema.parse(
     json?.format === 0 ? { format: 1, session: json.session, draft: {} } : json,
   );
-  const restored=replay(d.session), stage=restored.events.length, item=getItem(restored.item);
-  const {answer,confidence,reason,clarify,proposal,text}=d.draft;
-  if(clarify && (stage!==0 || answer===undefined || !confidence))throw Error("Incomplete saved clarification");
-  if(answer!==undefined && (stage===1 ? !interpret(restored)?.probe.answers[answer] : answer>=3))throw Error("Invalid saved answer");
-  if(reason)candidates(item,reason);
-  if(proposal)evidence(proposal,text??"",item);
+  const restored = replay(d.session),
+    stage = restored.events.length,
+    item = getItem(restored.item);
+  const { answer, confidence, reason, clarify, proposal, text } = d.draft;
+  if ((d.joined && !d.online) || (d.submitted && (!d.joined || stage !== 5)))
+    throw Error("Invalid receipt");
+  if (clarify && (stage !== 0 || answer === undefined || !confidence))
+    throw Error("Incomplete saved clarification");
+  if (
+    answer !== undefined &&
+    (stage === 1 ? !interpret(restored)?.probe.answers[answer] : answer >= 3)
+  )
+    throw Error("Invalid saved answer");
+  if (reason) candidates(item, reason);
+  if (proposal) evidence(proposal, text ?? "", item);
   return { ...d, session: restored };
 }
 export const device: Repository<Work> = {

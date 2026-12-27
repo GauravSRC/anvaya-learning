@@ -17,6 +17,9 @@ it("isolates teachers and learners, locks submissions, enforces unique budget re
     await db.exec(
       readFileSync("supabase/migrations/202612270001_lab.sql", "utf8"),
     );
+    await db.exec(
+      readFileSync("supabase/migrations/202612280001_attempts.sql", "utf8"),
+    );
     // Simulate the restricted server operation separately from user-scoped queries.
     async function write(
       user: string,
@@ -56,6 +59,16 @@ it("isolates teachers and learners, locks submissions, enforces unique budget re
     await expect(
       as(two, "select public.lab_write(null,null,null,null)"),
     ).rejects.toThrow();
+    await expect(
+      as(one, "select private.lab_write(null,null,null,null)"),
+    ).rejects.toThrow();
+    expect(
+      (
+        await db.query(
+          "select has_function_privilege('anon','public.lab_write(uuid,text,uuid,jsonb)','execute') as guest, has_function_privilege('service_role','public.lab_write(uuid,text,uuid,jsonb)','execute') as server",
+        )
+      ).rows,
+    ).toEqual([{ guest: false, server: true }]);
     const reserve = { kind: "ai", daily: 1, window: 1 };
     expect(await write(two, "reserve", a.id, reserve)).toBeNull();
     const requests = await Promise.all([
@@ -68,10 +81,20 @@ it("isolates teachers and learners, locks submissions, enforces unique budget re
       await write(one, "reserve", a.id, { ...reserve, kind: "speech" }),
     ).toBeTruthy();
     const payload = { session: { item: "D01" } };
+    expect(
+      await write(one, "proposal", a.id, { text: "discarded draft" }),
+    ).toBeTruthy();
+    expect(await as(teacher, "select proposal from attempts")).toEqual([]);
+    expect(
+      await write(one, "submit", a.id, { session: { item: "D02" } }),
+    ).toBeNull();
     expect(await write(one, "submit", b.id, payload)).toBeNull();
     expect(await write(one, "submit", a.id, payload)).toBeTruthy();
     expect(await write(one, "submit", a.id, payload)).toBeNull();
     expect(await as(teacher, "select * from attempts")).toHaveLength(1);
+    expect(await as(teacher, "select proposal from attempts")).toEqual([
+      { proposal: null },
+    ]);
     expect(await as(other, "select * from attempts")).toHaveLength(0);
     expect(await write(other, "review", a.id, { note: "test" })).toBeNull();
     expect(await write(teacher, "review", a.id, { note: "test" })).toBeTruthy();
@@ -80,6 +103,10 @@ it("isolates teachers and learners, locks submissions, enforces unique budget re
     expect(await write(two, "join", room.code, { alias: "Two" })).toBeNull();
     expect(await write(teacher, "delete", room.id)).toBeTruthy();
     expect(await as(one, "select * from attempts")).toHaveLength(0);
+    for (let i = 0; i < 8; i++)
+      expect(await write(one, "practice", null, { item: "D01" })).toBeTruthy();
+    expect(await write(one, "practice", null, { item: "D01" })).toBeNull();
+    expect(await write(two, "practice", null, { item: "D01" })).toBeTruthy();
   } finally {
     await db.close();
   }
