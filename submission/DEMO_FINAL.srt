@@ -1,0 +1,137 @@
+1
+00:00:00,000 --> 00:00:06,000
+Two learners get the same answer right.
+What would you ask them next?
+
+2
+00:00:06,000 --> 00:00:12,000
+One thinks reactions stop. The other
+expects equal concentrations.
+
+3
+00:00:12,000 --> 00:00:21,000
+At equilibrium, both amounts stay steady.
+That much is correct.
+
+4
+00:00:21,000 --> 00:00:32,000
+This learner thinks the reactions have
+stopped. A score would hide that
+idea.
+
+5
+00:00:32,000 --> 00:00:43,000
+The learner picks the closest reason. Local
+practice keeps the writing for
+review.
+
+6
+00:00:43,000 --> 00:00:51,000
+A detector can separate two ideas. Would it
+count any conversions?
+
+7
+00:00:51,000 --> 00:00:57,000
+Someone expecting equal concentrations
+would get a different question about
+meters.
+
+8
+00:00:57,000 --> 00:01:02,000
+The learner chooses no conversions. The
+experiment stays hidden until
+commitment.
+
+9
+00:01:02,000 --> 00:01:07,000
+The prediction is now recorded. Compare it
+with the simulation.
+
+10
+00:01:07,000 --> 00:01:16,000
+Both rates are positive and equal. The two
+curves overlap.
+
+11
+00:01:16,000 --> 00:01:23,000
+The concentrations stay unequal, even
+though the rates match.
+
+12
+00:01:23,000 --> 00:01:33,000
+An idealized model produces the readings.
+They tell us what happens in this
+vessel.
+
+13
+00:01:33,000 --> 00:01:41,000
+The first explanation stays visible. What
+would you change now?
+
+14
+00:01:41,000 --> 00:01:52,000
+In this revision, conversions continue in
+both directions. Their net effects
+cancel.
+
+15
+00:01:52,000 --> 00:01:58,000
+Could a label on an A atom later appear in
+a dimer?
+
+16
+00:01:58,000 --> 00:02:05,000
+The learner predicts that the labelled atom
+can recombine with another
+atom.
+
+17
+00:02:05,000 --> 00:02:14,000
+The answer and chosen justification both
+count. The written explanation needs human
+review.
+
+18
+00:02:14,000 --> 00:02:20,000
+The report keeps the answer, confidence and
+reason together.
+
+19
+00:02:20,000 --> 00:02:26,000
+See why this question was chosen and
+compare the prediction with the
+readings.
+
+20
+00:02:26,000 --> 00:02:31,000
+The learner solved this transfer task.
+Next, sketch one conversion in each
+direction.
+
+21
+00:02:31,000 --> 00:02:36,000
+Compare three fictional reports. All three
+start with the same correct
+choice.
+
+22
+00:02:36,000 --> 00:02:44,000
+A can sketch events. B can compare meters.
+Ask C what balanced means.
+
+23
+00:02:44,000 --> 00:02:49,000
+36 of 36 held-out replays match authored
+labels. The rules receive extra
+inputs.
+
+24
+00:02:49,000 --> 00:02:54,000
+These are synthetic cases. No live Gemini
+evaluation or human pilot has been
+conducted.
+
+25
+00:02:54,000 --> 00:03:00,000
+Run the English or Hindi diagnostic without
+a login or an API key.
