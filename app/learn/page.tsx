@@ -251,7 +251,8 @@ export default function Learn() {
           className="stack"
           onSubmit={(e) => {
             e.preventDefault();
-            submit(Date.now());
+            // DOM event timestamps are relative to this page's performance origin.
+            submit(Math.floor(performance.timeOrigin + e.timeStamp));
           }}
         >
           <section
