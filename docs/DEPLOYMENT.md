@@ -1,6 +1,25 @@
 # Hosting and integrations
 
-## Release record · 27 December 2026 IST
+## Production v1.0.0 · 28 December 2026 IST
+
+| Target | Confirmed result |
+|---|---|
+| Source | [a401c901ad578aac2abad9f8f85ac78b284ea9d0](https://github.com/GauravSRC/anvaya-learning/commit/a401c901ad578aac2abad9f8f85ac78b284ea9d0) |
+| Build and tests | [Verify Anvaya run 52179359422](https://github.com/GauravSRC/anvaya-learning/actions/runs/52179359422) · 23 unit tests, nine browser journeys |
+| Preview | [anvaya-learning-kkqi3cwiz-gauravsrcs-projects.vercel.app](https://anvaya-learning-kkqi3cwiz-gauravsrcs-projects.vercel.app) · dpl_4sLYTwPFCaRG82FRaf8G38bzog5Y |
+| Production | [anvaya-learning.vercel.app](https://anvaya-learning.vercel.app) · READY · dpl_HrRfNYdFLT6TK7qwaSKWydHk9THQ |
+| Immutable deployment | [anvaya-learning-60pkpwedg-gauravsrcs-projects.vercel.app](https://anvaya-learning-60pkpwedg-gauravsrcs-projects.vercel.app) |
+| Alias checked via Vercel API | 27 December 2026, 22:15:36 UTC / 28 December, 03:45:36 IST |
+
+The CLI deployed the clean source to a public preview. Nine signed-out Chromium journeys passed there. Promotion created the production deployment above. The Vercel API returned the exact source SHA and the public alias. Later presentation, packaging and documentation commits do not change the runtime. The [latest checks on main](https://github.com/GauravSRC/anvaya-learning/actions/workflows/verify.yml?query=branch%3Amain) follow those commits separately.
+
+Production returned 200 on /, /learn, /instructor/demo, /instructor, /evidence, /sources and /privacy. The response at [/api/health](https://anvaya-learning.vercel.app/api/health) showed local true, classroom false, ai false and speech false. Anonymous POST checks on classrooms, attempts, diagnose and transcribe each returned 503 unavailable. The OG image matched the local 1280 × 640 PNG. A scan of 14 loaded JavaScript URLs found no configured secret names or Google generation endpoint. This is a targeted check.
+
+The first production browser run passed eight journeys. The trace showed ERR_CONNECTION_RESET downloading five JavaScript chunks before the blocked-storage journey could hydrate. The unchanged full repeat passed 9/9 at 22:18:54 UTC / 03:48:54 IST. JSON, printed output, D11 readings, Hindi input, keyboard, reduced motion, local recovery and the fictional classroom were exercised. See [audit](FINAL_AUDIT.md).
+
+**Git connection** · No repository link was present in the verified Vercel project. For optional automatic deployments, open the Anvaya project → Settings → Git → Connect Git Repository, authorize the [Vercel GitHub App](https://github.com/apps/vercel) for GauravSRC/anvaya-learning only, then verify the next intended redeployment and its alias. Until then use CLI preview and promotion. Never enable a cloud provider just for a release.
+
+## Historical release · 27 December 2026 IST
 
 | Target | Verified output |
 |---|---|

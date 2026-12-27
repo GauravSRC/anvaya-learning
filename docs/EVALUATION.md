@@ -23,6 +23,18 @@ After confirming available free quota, run one setup smoke, then at most 24 live
 
 ## Reproduction
 
-The [release workflow](https://github.com/GauravSRC/anvaya-learning/actions/runs/52151316845) passed lint, type checking, 20/20 tests in five files, deterministic replay, a clean Linux production build and 6/6 Chromium journeys. A local Windows production build and 6/6 local journeys also passed. Earlier CI exposed a React purity lint issue and a transient contrast failure during the panel entrance. The final handler uses the form event timestamp. The text is fully opaque throughout the transition. Automated accessibility checks cover the overview and diagnostic pages only. A mocked unavailable integration checks fallback without a real provider.
+The [earlier workflow](https://github.com/GauravSRC/anvaya-learning/actions/runs/52151316845) passed lint, type checking, 20/20 tests in five files, deterministic replay, a clean Linux production build and 6/6 Chromium journeys. A local Windows production build and 6/6 local journeys also passed. Earlier CI exposed a React purity lint issue and a transient contrast failure during the panel entrance. The final handler uses the form event timestamp. The text is fully opaque throughout the transition. Automated accessibility checks cover the overview and diagnostic pages only. A mocked unavailable integration checks fallback without a real provider.
 
 Run npm ci, npm test, npm run benchmark, npm run build and npm run test:e2e. Tests use PGlite for the migration and a local auth schema stub. Embedded PostgreSQL serializes operations on a single connection. This cannot certify simultaneous independent Postgres connections, hosted Auth, Data API behavior or isolation in an actual Supabase deployment. Keep connected mode off until those live checks pass.
+
+## Release verification · 28 December 2026 IST
+
+[The deployed commit passed verification](https://github.com/GauravSRC/anvaya-learning/actions/runs/52179359422) with 23 unit tests across six files and nine Chromium scenarios. The expanded replay test walks every starting item, all nine selected probes, six transfer tasks and uncertain choices. No live provider or human outcomes were measured. The new local retest also matched 24/24 development and 36/36 held-out references. The frozen cases, protocol and first.json are unchanged.
+
+| Evidence we have | Evidence not yet gathered |
+|---|---|
+| Deterministic rule replay on authored cases | Independent labels, live Gemini evaluation or language parity |
+| Physical root checks and simulated curves | Expert validation of bilingual wording and distractors |
+| Browser tests on a public deployment | Usability observations, controlled learning effects and delayed transfer |
+
+No human pilot conducted. The next step is independent bilingual review followed by the [consented usability plan](PILOT_PROTOCOL.md).

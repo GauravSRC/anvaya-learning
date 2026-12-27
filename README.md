@@ -1,53 +1,73 @@
 # Anvaya · Make reasoning visible
 
-[Open the lab](https://anvaya-learning.vercel.app) · [Sample classroom](https://anvaya-learning.vercel.app/instructor/demo) · [Evaluation](https://anvaya-learning.vercel.app/evidence) · [GitHub](https://github.com/GauravSRC/anvaya-learning)
+**Two learners can give the same correct answer and need different chemistry lessons.** Anvaya lets them test their reasoning in English or Hindi, then try a new problem.
 
-[Silent walkthrough](submission/WALKTHROUGH.mp4) · [Narration script](submission/DEMO_SCRIPT.md) · [Demo screenshots](submission/SCREENSHOTS/)
+[Live app](https://anvaya-learning.vercel.app) · [Start diagnostic](https://anvaya-learning.vercel.app/learn) · [Sample classroom](https://anvaya-learning.vercel.app/instructor/demo) · [Evidence](https://anvaya-learning.vercel.app/evidence) · [Source](https://github.com/GauravSRC/anvaya-learning)
 
-**A correct answer can hide a misconception.** A learner says the amounts stay steady at equilibrium because both reactions have stopped. Another gives the same answer because they expect equal concentrations. Their teacher needs different next questions.
+[Watch demo · MP4 download, 3 min](https://raw.githubusercontent.com/GauravSRC/anvaya-learning/main/submission/DEMO_FINAL.mp4) · [Pitch PDF](submission/PITCH.pdf) · [Editable deck](submission/PITCH.pptx) · [One-page summary](submission/ONE_PAGE_SUMMARY.pdf)
 
-Anvaya is an English and Hindi diagnostic lab for senior-secondary and introductory university chemistry. The learner can write in English, Hindi or Hinglish. Local practice uses authored choices and preserves writing for review. No account or API key is needed.
+[![Two possible explanations for a correct answer lead to a conversion detector or concentration meters.](submission/media/github-social-preview-1280x640.png)](https://anvaya-learning.vercel.app/learn)
 
-![Anvaya overview](submission/SCREENSHOTS/01-overview.png)
+## Try the first 30 seconds
 
-## Try the five-minute diagnostic
+In [D01](https://anvaya-learning.vercel.app/learn), choose **Both stay steady**. The amounts in the sealed vessel are constant at equilibrium. Now try one of these fictional explanations.
 
-1. Open [D01](https://anvaya-learning.vercel.app/learn). Select “Both stay steady”, report your confidence and explain your thinking.
-2. Choose “Both reactions have stopped.” Predict what a conversion detector will record. Try “No conversions.”
-3. Inspect both extent rates, switch to concentrations and compare the two. Change the volume or catalyst setting to start a new curve from the cursor.
-4. Revise the explanation and answer the labelling problem without hints. The transfer check uses an answer and a selected justification. The written explanation stays available for human review.
-5. Inspect the evidence, save JSON or print to PDF. Revisit the diagnostic to resume, or [clear local practice](https://anvaya-learning.vercel.app/privacy) on a shared device.
+| Selected reason | What Anvaya asks next | What a teacher can check |
+|---|---|---|
+| “Both reactions have stopped.” | What will a detector count? | Can the learner sketch one conversion each way? |
+| “Both concentrations must be equal.” | Will two meters converge? | Can the learner distinguish rates from concentrations? |
+| “I’m still unsure.” | Make a prediction or leave it open. | What does “balanced” mean to this learner? |
 
-The [sample classroom](https://anvaya-learning.vercel.app/instructor/demo) uses three fictional transcripts. Compare A with B to see a different probe after the same choice. Sample C illustrates unresolved evidence. To try a different question, start over and open “Choose another question.” D09 tests a product-rich transfer and D11 tests amount versus concentration after expansion.
+Start over and change only the reason, or compare the [three fictional reports](https://anvaya-learning.vercel.app/instructor/demo). No account or API key required. The [silent walkthrough](submission/DEMO_FINAL.mp4) has burned-in English captions. [Script and footage notes](submission/DEMO_SCRIPT.md) · [Screenshots](submission/SCREENSHOTS/) · [Hindi mobile view](submission/SCREENSHOTS/07-mobile-hi.png)
 
-![The detector prediction](submission/SCREENSHOTS/03-predict.png)
+## How the lab works
 
-## How it works
+```mermaid
+flowchart LR
+    A[Answer] --> B[Choose a reason] --> C[Predict on a targeted probe]
+    C --> D[Experiment] --> E[Revise] --> F[Transfer] --> G[Report]
+```
 
-Next.js App Router and React serve one application. TypeScript domain logic handles 12 initial items, nine separating probes, six transfers and six misconception families. Zod validates submitted events. Each probe has authored expected responses for different hypotheses. The engine selects the first probe separating the most candidate pairs. A prediction precedes the experiment. The learner's response provides diagnostic evidence. The chemical outcome is deterministic.
+The learner answers, records confidence and can write in English, Hindi or Hinglish. **The learner selects the reason** in local practice. The writing stays available for review. For each eligible follow-up, the engine counts pairs of explanations that predict different responses. The highest count wins, with authored order breaking ties. An unclear reason can stay unresolved.
 
-The model uses an idealized elementary gas reaction A₂ ⇌ 2 A at constant temperature. It integrates mass action exactly and checks the endpoint by bisection. The chart includes rates, amounts, concentrations, Q, K, an accessible readings table and segment changes. No fitted learner probabilities or claims of lasting mastery.
+Commit a prediction before seeing the experiment. Inspect rates, amounts and concentrations on a graph or in a table. Try a volume or catalyst change. Revise the explanation and tackle a fresh problem, such as whether a labelled atom could later appear in a dimer. The report shows the original prediction, model observation and transfer response. Download JSON or print to PDF.
 
-![Lab readings](submission/SCREENSHOTS/04-lab.png)
+[![Extent rates overlap at 0.4 mol per litre per second in the simulator.](submission/SCREENSHOTS/04-lab.png)](https://anvaya-learning.vercel.app/sources)
 
-| Mode | Boundary |
+The curriculum has **12 initial items, nine probes and six transfer tasks**. On D11, double the volume and distinguish an immediate concentration jump from later relaxation. D09 leads to a product-rich mixture. Passing a transfer item requires both its answer and its selected justification. One response cannot establish durable mastery.
+
+## What the evidence supports
+
+| Evidence gathered | What remains unknown |
 |---|---|
-| Local practice | One versioned session per browser profile. Typed work remains during a connection loss. A fresh load requires the site. |
-| Sample classroom | Read-only synthetic examples with report inspection, grouping, next lesson and export. |
-| Connected classroom | Optional Supabase Auth, RLS and server-side replay. Disabled on the public build. Hosted isolation checks pending. |
-| Interpretation | Optional Gemini structured quotes checked locally. Disabled, no live benchmark. |
-| Speech | Optional Sarvam short recording and transcript review. Disabled, no credit verified. |
+| [Release CI](https://github.com/GauravSRC/anvaya-learning/actions/runs/52179359422) passed 23 unit tests and nine Chromium journeys. | Cross-browser coverage, a comprehensive accessibility assessment and hosted multi-user isolation. |
+| [First replay](evaluation/results/first.json) matched 24/24 development and 36/36 held-out authored labels. 13/36 held-out references were non-specific. | Independent agreement with chemistry instructors or interpretation of real learners’ writing. |
+| Zero live Gemini calls in the evaluation. No human pilot conducted. | Language-model accuracy, transcription quality, human usability and learning outcomes. |
+
+The synthetic workflow gets a selected reason and a prediction. The answer-only baseline abstains on interpretation. These are unequal inputs. The same authoring process supplied the examples and references, so agreement checks rule consistency. See [protocol](evaluation/PROTOCOL.md), [all cases](evaluation/cases.ts), [evaluation](docs/EVALUATION.md), [submission package CI](https://github.com/GauravSRC/anvaya-learning/actions/runs/52180666665) and [latest main checks](https://github.com/GauravSRC/anvaya-learning/actions/workflows/verify.yml?query=branch%3Amain).
+
+## Architecture and data
+
+![The Next.js client uses local TypeScript rules and browser storage. Optional authenticated server routes gate database and provider calls.](submission/diagrams/architecture.svg)
+
+- **Local** · Next.js App Router, React, TypeScript, Tailwind CSS and SVG. Zod validates a versioned sequence of events. One unencrypted practice session per browser profile. A loaded lesson can continue through connection loss. Fresh loads require the site. [Export or clear practice](https://anvaya-learning.vercel.app/privacy) on shared devices. Downloads persist separately.
+- **Chemistry** · Illustrative elementary A₂ ⇌ 2 A at fixed temperature. The solution conserves 2D + M on each closed segment, with D and M in mol. Dimensionless Q and K use a 1 mol/L standard concentration. Bisection independently checks the limiting composition. Scaling both rates leaves K fixed. [Equations and units](docs/CONTENT_AND_SCIENCE.md)
+- **Optional, disabled in production** · Server adapters for Gemini interpretation, Sarvam transcription and Supabase assignments. Hosted Auth, quotas, concurrent reservations and classroom isolation need dedicated tests. [Architecture](docs/ARCHITECTURE.md) · [Configuration](.env.example)
 
 ## Run locally
 
-Use Node 26.x and npm 12.2.3. For a clean install, run the following in the repository.
+Use Node 26.x and npm 12.2.3. The same commands work in PowerShell and on Linux or macOS. If PowerShell blocks npm.ps1, use npm.cmd and npx.cmd.
 
 ```sh
+git clone https://github.com/GauravSRC/anvaya-learning.git
+cd anvaya-learning
 npm ci
 npm run dev
 ```
 
-Visit http://localhost:3000. No environment file is required. For a production build use npm run build followed by npm start. To enable an optional integration see [deployment](docs/DEPLOYMENT.md). Never expose provider credentials through NEXT_PUBLIC variables.
+Open [localhost:3000](http://localhost:3000). No environment file is required. Only configure optional services after reading [deployment guidance](docs/DEPLOYMENT.md). Keep credentials server-only.
+
+## Reproduce the checks
 
 ```sh
 npm run lint
@@ -60,17 +80,16 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The browser suite runs a production server on port 3187 or uses BASE_URL. To recapture media, run npm run start -- -p 3187 and use npm run capture in another terminal. Add -- --video to capture a raw WebM. The included silent MP4 was trimmed and transcoded with FFmpeg. Only run npm run test:connected in a dedicated disposable test project. npm run smoke and npm run benchmark:live require verified quota and explicit opt-in.
+Retests write separate ignored JSON files and preserve the first run. Playwright starts a production server on port 3187 or uses BASE_URL. Use `npm start` to serve the production build. [Media rebuild instructions](submission/source/README.md) cover capture, slides and the demo.
 
-## What has been measured
+**Production v1.0.0** · [Deployed source a401c90](https://github.com/GauravSRC/anvaya-learning/commit/a401c901ad578aac2abad9f8f85ac78b284ea9d0) · [Preview](https://anvaya-learning-kkqi3cwiz-gauravsrcs-projects.vercel.app) · [Immutable deployment](https://anvaya-learning-60pkpwedg-gauravsrcs-projects.vercel.app) · `dpl_HrRfNYdFLT6TK7qwaSKWydHk9THQ`. Alias verified 27 Dec 2026 22:15 UTC / 28 Dec 03:45 IST. Vercel CLI promotion is independent of GitHub pushes. Automatic Git integration is disconnected. Later media and documentation commits leave the running app unchanged. [Audit](docs/FINAL_AUDIT.md) · [Release checklist](docs/FINAL_RELEASE_CHECKLIST.md)
 
-- 20/20 unit tests passed locally across five files. These include the five exact equilibrium fixtures, kinetic and conservation checks, content validation, evidence replay, provider failures and a local PostgreSQL policy exercise.
-- 6/6 Chromium scenarios passed locally, including a narrow dark-mode screen, keyboard, Hindi, a failed opt-in, saved work, transfer, classroom comparison and targeted accessibility scans. These checks do not certify WCAG compliance.
-- [First offline replay](evaluation/results/first.json) completed 24/24 development and 36/36 held-out transcripts. The workflow matched 36/36 authored held-out labels, including 13 non-specific cases. The structured reasons encode much of the reference information. The replay checks consistency on synthetic data with additional learner evidence. AI accuracy and educational impact remain unknown.
-- Live providers, hosted database access and a human pilot remain unmeasured. The content, translations and benchmark labels await independent review.
+## What comes next
 
-## Further reading
+Independent chemistry, Hindi and fixture review come first. The [pilot plan](docs/PILOT_PROTOCOL.md) starts with 3–5 consenting adults before any controlled study of transfer. [Owner steps](docs/MANUAL_STEPS.md) · [Devpost story](submission/DEVPOST.md) · [Submission fields](submission/DEVPOST_FIELDS.md)
 
-[Architecture](docs/ARCHITECTURE.md) · [Chemistry and provenance](docs/CONTENT_AND_SCIENCE.md) · [Prior work](docs/RESEARCH.md) · [Evaluation](docs/EVALUATION.md) · [Pilot protocol](docs/PILOT_PROTOCOL.md) · [Remaining steps](docs/MANUAL_STEPS.md) · [Submission](submission/DEVPOST.md) · [Pitch](submission/PITCH.pdf) · [Mobile view](submission/SCREENSHOTS/07-mobile-hi.png)
+## Credits
 
-Gaurav Singh · ConstructEd 2026 · Understand and Diagnose. OpenAI Codex assisted research, software implementation, original question and translation drafts, synthetic fixtures, testing and documentation. No student data or outside question bank was imported. See [MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Gaurav Singh · Industrial Chemistry, IIT (BHU) · [ConstructEd 2026](https://constructed-2026.devpost.com/) · Understand and Diagnose, supported by Explain and Explore.
+
+Predict–observe–explain, diagnostic questions and misconception mapping have [prior work](docs/RESEARCH.md). Anvaya connects these practices to a testable equilibrium model and an inspectable report. OpenAI Codex assisted research, implementation, original bilingual content, synthetic fixtures, testing, documentation and presentation materials. No student records, external exam bank or other project’s source was imported. [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
