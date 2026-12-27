@@ -1,0 +1,8 @@
+submission/
+docs/
+.tests/
+.tools/
+test-results/
+.env*
+supabase/
+playwright-report/
