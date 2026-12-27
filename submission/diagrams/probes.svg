@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="396" viewBox="0 0 1200 396" role="img" aria-labelledby="title alt">
+<title id="title">Both chose “steady”. What do they mean?</title><desc id="alt">Fictional examples. Learners select their own reasons. An ambiguous reason can remain unresolved.</desc>
+<rect width="1200" height="396" rx="24" fill="#0b303b"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="50" y="65" font-size="36" font-weight="700" fill="#fff">Both chose “steady”. What do they mean?</text>
+<g transform="translate(48 100)">
+<g transform="translate(0 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Reason A</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Reactions stopped</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(385 0)">
+<rect width="333" height="102" rx="14" fill="#86ead7"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#0b303b">Conversion detector</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#14383b">Any events in either direction?</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(770 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Teaching action</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Sketch one event each way</text>
+</g>
+</g>
+<g transform="translate(48 220)">
+<g transform="translate(0 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Reason B</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Concentrations match</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(385 0)">
+<rect width="333" height="102" rx="14" fill="#ffcf86"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#0b303b">Concentration meters</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#14383b">Will the readings converge?</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(770 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Teaching action</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Compare rates with molarity</text>
+</g>
+</g>
+<text x="49" y="367" font-size="19" fill="#b6dbde">Fictional examples. Learners select their own reasons. An ambiguous reason can remain unresolved.</text>
+</g></svg>

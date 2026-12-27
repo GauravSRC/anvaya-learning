@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="396" viewBox="0 0 1200 396" role="img" aria-labelledby="title alt">
+<title id="title">One application, two data paths</title><desc id="alt">The signed-out lab runs locally after loading. Hosted classroom, AI and voice services are disabled.</desc>
+<rect width="1200" height="396" rx="24" fill="#0b303b"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="50" y="65" font-size="36" font-weight="700" fill="#fff">One application, two data paths</text>
+<g transform="translate(48 100)">
+<g transform="translate(0 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Next.js + React</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">English or Hindi UI</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(385 0)">
+<rect width="333" height="102" rx="14" fill="#86ead7"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#0b303b">TypeScript rules</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#14383b">Probe and kinetic model</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(770 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Device storage</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Report, print, JSON</text>
+</g>
+</g>
+<g transform="translate(48 220)">
+<g transform="translate(0 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Optional opt-in</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Supabase Auth</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(385 0)">
+<rect width="333" height="102" rx="14" fill="#ffcf86"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#0b303b">Server routes</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#14383b">Zod, replay and limits</text>
+<path d="M344 51h28l-10-10m10 10-10 10" fill="none" stroke="#edf9f8" stroke-width="3"/></g>
+<g transform="translate(770 0)">
+<rect width="333" height="102" rx="14" fill="#194956"/>
+<text x="166" y="43" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Gated services</text>
+<text x="166" y="76" text-anchor="middle" font-size="20" fill="#e1f6f3">Postgres, Gemini, Sarvam</text>
+</g>
+</g>
+<text x="49" y="367" font-size="19" fill="#b6dbde">The signed-out lab runs locally after loading. Hosted classroom, AI and voice services are disabled.</text>
+</g></svg>
