@@ -1,0 +1,32 @@
+ANVAYA  /  ConstructEd 2026
+Gaurav Singh  ·  Industrial Chemistry  ·  IIT (BHU)
+
+Start at https://anvaya-learning.vercel.app/learn
+Choose “Both stay steady”, then “Both reactions have stopped.”
+Commit a prediction. Compare the rates and concentrations, revise and try the
+labelled-atom transfer problem. Start over and change only the reason.
+The fictional classroom at https://anvaya-learning.vercel.app/instructor/demo
+lets you compare both paths side by side with an uncertain third case.
+
+WHAT THE EVIDENCE MEANS
+
+The deterministic workflow reproduced the authored labels for 24/24
+development examples and 36/36 held-out synthetic examples. Of the 36,
+13 called for a non-specific interpretation. A reason and a prediction
+give the workflow extra information over an answer-only abstaining baseline.
+The same authoring process supplied the cases and labels. These figures
+describe rule replay. Language-model accuracy and learning gains are unknown.
+No human pilot conducted. No live Gemini calls. Speech, hosted classrooms
+and automatic interpretation are disabled. Codex assisted development,
+research, drafting, synthetic fixtures, verification and presentation.
+
+REPRODUCE
+
+https://github.com/GauravSRC/anvaya-learning
+With Node 26 and npm 12.2.3, run npm ci, npm test and npm run benchmark.
+Read evaluation/results/first.json, docs/EVALUATION.md and docs/PILOT_PROTOCOL.md.
+The public results are at https://anvaya-learning.vercel.app/evidence.
+
+In this archive, ONE_PAGE_SUMMARY.pdf gives the overview and PITCH.pdf
+contains all eight slides. The three screenshots show an authored prediction,
+its simulated result and a fictional classroom. No learner data included.
